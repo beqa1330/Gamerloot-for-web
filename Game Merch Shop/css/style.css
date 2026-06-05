@@ -1,0 +1,760 @@
+/* ==========================================================================
+   1. ცვლადები და ბაზისური სტილები (Premium Cyber-Pop Palette)
+   ========================================================================== */
+:root {
+    --bg-main: #0b0813;           /* ძალიან მუქი, ღრმა ღამისფერი ფონი */
+    --bg-card: #141026;           /* ბარათების და ჰედერის ფონი */
+    --accent-neon: #ff007f;       /* ნეონის ვარდისფერი */
+    --accent-glow: #8a2be2;       /* ელექტრიკ იასამნისფერი */
+    --text-main: #f1f2f6;         /* მთავარი თეთრი ტექსტი */
+    --text-muted: #a4b0be;        /* ჩამქრალი, ნაცრისფერი ტექსტი */
+    --success: #00ff88;           /* მწვანე ნათება */
+    --glass-bg: rgba(20, 16, 38, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ტექსტის მონიშვნის ეფექტი */
+::-selection {
+    background-color: var(--accent-neon);
+    color: var(--text-main);
+}
+
+/* ლამაზი სქროლბარი */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-card);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-glow);
+}
+
+/* ==========================================================================
+   2. თანამედროვე ნავიგაციის მენიუ (Glassmorphism & Fixed)
+   ========================================================================== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    background-color: var(--glass-bg);
+    backdrop-filter: blur(12px); /* მინის ეფექტი */
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.logo span {
+    color: var(--accent-neon);
+    text-shadow: 0 0 15px rgba(255, 0, 127, 0.6); /* ნეონის ნათება */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* დახვეწილი ხაზის ანიმაცია ლინკებზე გადატარებისას */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-neon), var(--accent-glow));
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after, 
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-links a:hover, 
+.nav-links a.active {
+    color: var(--text-main);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 28px;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+/* ==========================================================================
+   3. მთავარი გვერდი (Hero Section - Index.html)
+   ========================================================================== */
+main {
+    margin-top: 80px;
+    padding: 40px 10%;
+}
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    min-height: calc(80vh - 80px);
+    align-items: center;
+}
+
+.hero-text h1 {
+    /* ... დანარჩენი სტილები ... */
+    background: linear-gradient(135deg, var(--text-main) 30%, var(--text-muted));
+    -webkit-background-clip: text; /* ბრაუზერების უმრავლესობისთვის */
+    background-clip: text;         /* თანამედროვე ოფიციალური სტანდარტი */
+    -webkit-text-fill-color: transparent;
+}
+
+
+.hero-text p {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 550px;
+}
+
+/* პრემიუმ დიზაინის ღილაკი */
+.shop-now-btn {
+    display: inline-block;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, var(--accent-neon), var(--accent-glow));
+    color: var(--text-main);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.4);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+    animation: pulseGlow 2.5s infinite;
+}
+
+.shop-now-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(255, 0, 127, 0.6);
+}
+
+/* იდუმალი "Loot Box" ვიზუალი მარჯვენა მხარეს */
+.hero-image-box {
+    width: 100%;
+    height: 400px;
+    background: radial-gradient(circle, rgba(138,43,226,0.2) 0%, rgba(0,0,0,0) 70%), var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(255,255,255,0.02), 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.gradient-box {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--text-main);
+    padding: 15px 30px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.2);
+}
+
+/* ==========================================================================
+   4. პროდუქტების გვერდის სტილი (Grid ბადე - Products.html)
+   ========================================================================== */
+.page-title {
+    font-size: 36px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 35px;
+}
+
+.product-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 0, 127, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 25px rgba(138, 43, 226, 0.1);
+}
+
+.product-image {
+    font-size: 70px;
+    background: rgba(255, 255, 255, 0.02);
+    padding: 40px 0;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.product-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent-neon);
+    margin-bottom: 20px;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--text-main);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background: linear-gradient(135deg, var(--accent-neon), var(--accent-glow));
+    border-color: transparent;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+}
+
+/* ==========================================================================
+   5. პრემიუმ ფორმის დიზაინი (Contact.html)
+   ========================================================================== */
+.contact-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(85vh - 80px);
+}
+
+.form-container {
+    max-width: 550px;
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+fieldset {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    background: rgba(0, 0, 0, 0.15);
+}
+
+legend {
+    padding: 0 12px;
+    font-weight: 700;
+    color: var(--accent-neon);
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--bg-main);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-main);
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-color: var(--accent-neon);
+    box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent-neon), var(--accent-glow));
+    border: none;
+    color: var(--text-white);
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.3);
+    transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.5);
+}
+
+/* ==========================================================================
+   6. ფუტერი და ანიმაციები
+   ========================================================================== */
+.main-footer {
+    background-color: #06040a;
+    color: var(--text-muted);
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    margin-top: 80px;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 25px rgba(255, 0, 127, 0.4); }
+    50% { box-shadow: 0 0 35px rgba(138, 43, 226, 0.6); }
+}
+
+/* ==========================================================================
+   7. Media Queries (რესპონსივი მობილურისთვის)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    .hero-text h1 { font-size: 40px; }
+    .hero-text p { margin: 0 auto 30px; }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-card);
+        padding: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+}
+.product-image-container {
+    width: 100%;
+    height: 250px; /* ოდნავ გავზარდოთ სიმაღლე უკეთესი ვიზუალისთვის */
+    background: #ffffff; /* თეთრი ფონი მივცეთ, რადგან სათამაშოს ფონიც თეთრია */
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow: hidden; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.actual-prod-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* ⚡ აი ეს არის მთავარი! ის სურათს არ ჭრის და აიძულებს მთლიანად ჩაეტიოს ყუთში პროპორციების დაცვით */
+    transition: transform 0.5s ease;
+    padding: 10px; /* პატარა სივრცე კუთხეებიდან, რომ ყუთს არ მიეკროს */
+}
+
+/* მაუსის მიტანის ეფექტი */
+.product-card:hover .actual-prod-img {
+    transform: scale(1.05);
+}
+/* --- კალათის გვერდის რემოდელინგი --- */
+.cart-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    border-color: #00ffcc;
+    transform: translateX(5px);
+}
+
+.cart-item-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-item-img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.cart-item-name {
+    font-size: 1.1rem;
+    color: #fff;
+    font-weight: 500;
+}
+
+.cart-item-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.cart-item-price {
+    font-size: 1.1rem;
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+/* ❌ წაშლის X ღილაკის პრემიუმ სტილი */
+.remove-item-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+    line-height: 1;
+}
+
+.remove-item-btn:hover {
+    color: #ff3366; /* მაუსის მიტანისას ხდება წითელი */
+    transform: scale(1.2);
+}
+
+.empty-cart-msg {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* კალათის ჯამური ბლოკი */
+.cart-summary {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.total-box {
+    font-size: 1.3rem;
+    color: #fff;
+}
+
+#cart-total {
+    color: #00ffcc;
+    font-weight: bold;
+    margin-left: 10px;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.checkout-btn {
+    background: linear-gradient(135deg, #00ffcc, #0099ff);
+    color: #0a0a12;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.checkout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 255, 204, 0.4);
+}
+.page-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 50px;
+    height: 4px;
+    background: linear-gradient(90deg, #00ffcc, #0099ff);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+/* როცა გვერდის სათაურს მაუსს მიუტანენ, ხაზი გაიზრდება */
+.page-title:hover::after {
+    width: 100%;
+}
+/* ==========================================
+   ჩვენს შესახებ (About Page) პრემიუმ სტილები 
+   ========================================== */
+
+.about-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 20px 40px 20px; /* 👈 ზემოდან დავამატეთ 100px ცარიელი სივრცე */
+}
+
+/* Hero სექციის სტილი და ტექსტის ანიმაცია */
+.about-hero {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeInUp 0.8s ease-out; /* საიტის შემოსვლის ანიმაცია */
+}
+
+.about-subtitle {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 700px;
+    margin: 20px auto 0;
+    line-height: 1.6;
+}
+
+/* სტატისტიკის Grid სისტემა */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 80px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* Hover-ის დროს ბარათი იწევს მაღლა და ანათებს ნეონისფრად */
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #00ffcc;
+}
+
+.stat-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: bold;
+    background: linear-gradient(135deg, #00ffcc, #0099ff);
+    
+    /* ჯერ ვწერთ სტანდარტულ CSS-ს ვალიდატორისთვის */
+    background-clip: text; 
+    
+    /* შემდეგ ვტოვებთ თავსართებს ბრაუზერების რეალური მხარდაჭერისთვის */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* გუნდის (Team) სექცია Flexbox-ით */
+.team-section {
+    text-align: center;
+}
+
+.section-heading {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.team-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* რესპონსიულობისთვის მობილურზე */
+}
+
+.team-member {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    padding: 30px;
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.team-member:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: #0099ff;
+    box-shadow: 0 20px 40px rgba(0, 153, 255, 0.15);
+}
+
+/* ავატარის კრუგლოვი დიზაინი ნეონის ჩრდილით */
+.member-avatar {
+    width: 90px;
+    height: 90px;
+    background: #121225;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.3s;
+}
+
+.team-member:hover .member-avatar {
+    border-color: #0099ff;
+}
+
+.avatar-emoji {
+    font-size: 2.5rem;
+}
+
+.team-member h3 {
+    color: #fff;
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.member-role {
+    color: #00ffcc;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.member-bio {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --- Keyframes ანიმაციები --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

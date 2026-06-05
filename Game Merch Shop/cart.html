@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerLoot - კალათა</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Gamer<span>Loot</span> 👾</div>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">მთავარი</a></li>
+                <li><a href="products.html">მერჩი</a></li>
+                <li><a href="about.html">ჩვენს შესახებ</a></li>
+                <li><a href="cart.html" class="active">კალათა</a></li>
+                <li><a href="contact.html">კონტაქტი</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle">☰</button>
+    </header>
+
+    <main>
+        <section class="cart-container">
+            <h2 class="page-title">შენი კალათა</h2>
+            
+            <!-- აქ ჩაიტვირთება დინამიურად დამატებული ნივთები -->
+            <div id="cart-items-container"></div>
+            
+            <!-- კალათის ჯამური ფასი და ყიდვის ღილაკი -->
+            <div class="cart-summary">
+                <div class="total-box">
+                    <span>სულ გადასახდელი:</span>
+                    <span id="cart-total">0.00 GEL</span>
+                </div>
+                <button class="checkout-btn">შეკვეთის გაფორმება 🚀</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 GamerLoot Store. დამზადებულია სტუდენტის მიერ.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

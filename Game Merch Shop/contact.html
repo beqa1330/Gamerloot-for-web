@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerLoot - კონტაქტი</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Gamer<span>Loot</span> 👾</div>
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="index.html">მთავარი</a></li>
+                <li><a href="products.html">მერჩი</a></li>
+                <li><a href="about.html">ჩვენს შესახებ</a></li>
+                <li><a href="cart.html">კალათა</a></li>
+                <li><a href="contact.html" class="active">კონტაქტი</a></li>
+            </ul>
+        </nav>
+        <button class="menu-toggle">☰</button>
+    </header>
+
+    <main class="contact-main">
+        <section class="form-container">
+            <h2 class="page-title">გახდი GamerLoot კლუბის წევრი</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #718093;">შეავსე ფორმა და მიიღე ექსკლუზიური ფასდაკლებები მერჩზე!</p>
+            
+            <form id="lootForm">
+                <fieldset>
+                    <legend>მოთამაშის ინფორმაცია</legend>
+                    
+                    <div class="form-group">
+                        <label for="gamername">GamerTag / სახელი:</label>
+                        <input type="text" id="gamername" name="gamername" placeholder="" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gameremail">ელ-ფოსტა:</label>
+                        <input type="email" id="gameremail" name="gameremail" placeholder="" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>თქვენი ინტერესები</legend>
+                    <div class="form-group">
+                        <label for="gamemsg">რომელი თამაშის მერჩი გაინტერესებთ ყველაზე მეტად?</label>
+                        <textarea id="gamemsg" name="gamemsg" placeholder="" required></textarea>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="submit-btn">კლუბში გაწევრიანება 🎮</button>
+            </form>
+            
+            <div id="formFeedback" class="feedback-msg"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2026 GamerLoot Store. დამზადებულია სტუდენტის მიერ.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
